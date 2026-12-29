@@ -1,0 +1,142 @@
+/* tema biru dongker, sama dengan website profesional */
+:root {
+    --bg: #060d1b;
+    --surface: #0b1628;
+    --surface-2: #102039;
+    --fg: #eef3fa;
+    --muted: #a9b8cf;
+    --accent: #4f8cff;
+    --accent-strong: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-ink: #9cc0ff;
+    --line: rgb(176 200 236 / 0.22);
+    --gelap: 4 9 20;
+
+    --judul: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    --teks: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --sapa: 'Dancing Script Variable', 'Segoe Script', cursive;
+    --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+
+    --tepi: clamp(20px, 5vw, 96px);
+    --luncur: cubic-bezier(0.16, 1, 0.3, 1);
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: rgb(120 150 200 / 0.4) var(--bg);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--teks);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    background: rgb(37 99 235 / 0.55);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    color: var(--accent-ink);
+}
+
+/* kanvas 3D tetap di layar, halaman digulir lewat penyangga */
+.panggung,
+.cadangan {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100lvh;
+    display: block;
+}
+
+.panggung[hidden] {
+    display: none;
+}
+
+.cadangan {
+    background: radial-gradient(ellipse 80% 70% at 78% 40%, #1b3a6b 0%, #0a1831 45%, var(--bg) 100%);
+}
+
+.cadangan p {
+    position: absolute;
+    left: var(--tepi);
+    right: var(--tepi);
+    top: 84px;
+    max-width: 34rem;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* lvh tidak berubah saat bilah alamat HP muncul/hilang */
+.penyangga {
+    --vh: 1vh;
+    position: relative;
+    height: calc(var(--panjang) * var(--vh));
+    pointer-events: none;
+}
+
+@supports (height: 1lvh) {
+    .penyangga {
+        --vh: 1lvh;
+    }
+}
+
+/* layar tegak: jatah gulirnya lebih panjang, tiap gambar dan tiap layar tulisan dapat gilirannya (film/langkah.ts) */
+@media (max-aspect-ratio: 1/1) {
+    .penyangga {
+        height: calc(var(--tegak) * var(--vh));
+    }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <title>Andi Handika — IT Support Perbankan &amp; Frontend Web</title>
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <!-- samakan dengan seo.description di src/data/profile.json -->
+        <meta
+            name="description"
+            property="og:description"
+            content="Portofolio 3D Andi Handika — Petugas Laporan, Arsip, dan IT di BRI KC Jakarta Jelambar. IT Support Perbankan, Infrastruktur Jaringan, Server, dan Pengembangan Web."
+        />
+        <!-- pratinjau saat tautan dibagikan; alamat gambarnya (og.jpg) diisi vite.config.ts -->
+        <meta property="og:title" content="Andi Handika — IT Support Perbankan &amp; Frontend Web" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="id_ID" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content="#0857c3" />
+        <meta name="color-scheme" content="dark" />
+        <!-- isi kamar (berkas terbesar) mulai diunduh sejak awal, tanpa mendahului kode -->
+        <link rel="preload" href="/dunia/kamar.glb" as="fetch" crossorigin fetchpriority="low" />
+        <link rel="preload" href="/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <!-- layar pembuka: sama dengan website profesional (components/Intro.tsx + index.css di sana).
+             ditulis di sini supaya tampil sebelum javascript selesai diunduh; angkanya digerakkan skrip kecil di bawah, lalu src/ui/Loader.tsx -->
+        <style>
+            @font-face {
+                font-family: 'Anton';
+                font-display: block;
+                src: url('/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
+            }
+            @font-face {
+                font-family: 'JetBrains Mono Variable';
+                font-weight: 100 800;
+                font-display: swap;
+                src: url('/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+            }
+            html {
+                background: #042254;
+            }
+            .intro {
+                --p: 0;
+                position: fixed;
+                inset: 0;
+                z-index: 90;
+                pointer-events: none;
+                color: #ffffff;
+            }
+            /* 5 kolom biru resmi BRI yang naik bergantian */
+            .intro-kolom {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: calc(var(--i) * 20%);
+                width: 20.2%;
+                background: linear-gradient(180deg, #063582 0%, #0857c3 100%);
+            }
+            .intro-kolom::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 3px;
+                background: #71c5eb;
+            }
+            .intro-isi {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                place-content: center;
+                justify-items: center;
+            }
+            .intro-nama {
+                margin: 0;
+                font: 400 clamp(2.5rem, 8vw, 5rem) / 1 'Anton', Impact, 'Arial Narrow', sans-serif;
+                letter-spacing: 0.01em;
+                text-transform: uppercase;
+                animation: intro-muncul 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+            }
+            .intro-garis {
+                position: relative;
+                margin-top: 1.25rem;
+                width: min(18rem, 70vw);
+                height: 3px;
+                background: rgb(255 255 255 / 0.22);
+                overflow: hidden;
+            }
+            .intro-garis::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: #71c5eb;
+                transform-origin: left;
+                transform: scaleX(calc(var(--p) / 100));
+            }
+            .intro-bawah {
+                margin-top: 0.75rem;
+                width: min(18rem, 70vw);
+                display: flex;
+                justify-content: space-between;
+                font: 400 11px/1.6 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: #b7e2f7;
+            }
+            .intro.is-buka .intro-isi {
+                animation: intro-pudar 0.35s ease forwards;
+            }
+            .intro.is-buka .intro-kolom {
+                animation: intro-naik 0.75s cubic-bezier(0.7, 0, 0.2, 1) calc(0.15s + var(--i) * 75ms) forwards;
+            }
+            @keyframes intro-muncul {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+            }
+            @keyframes intro-pudar {
+                to {
+                    opacity: 0;
+                    transform: translateY(-12px);
+                }
+            }
+            @keyframes intro-naik {
+                to {
+                    transform: translateY(-101%);
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .intro.is-buka {
+                    opacity: 0;
+                }
+            }
+        </style>
+        <noscript>
+            <style>
+                .intro {
+                    display: none;
+                }
+            </style>
+        </noscript>
+    </head>
+    <body>
+        <div id="muat" class="intro" role="progressbar" aria-label="Menyiapkan dunia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="intro-kolom" style="--i: 0"></span>
+            <span class="intro-kolom" style="--i: 1"></span>
+            <span class="intro-kolom" style="--i: 2"></span>
+            <span class="intro-kolom" style="--i: 3"></span>
+            <span class="intro-kolom" style="--i: 4"></span>
+            <div class="intro-isi" aria-hidden="true">
+                <p class="intro-nama">Andi Handika</p>
+                <div class="intro-garis"></div>
+                <div class="intro-bawah"><span>Portofolio</span><span class="intro-angka">0%</span></div>
+            </div>
+        </div>
+        <script>
+            //angkanya merayap sejak halaman tampil. begitu kode utamanya siap, src/ui/Loader.tsx yang melanjutkan
+            ;(function () {
+                var el = document.getElementById('muat'), angka = el.querySelector('.intro-angka')
+                window.rayap = function (ms) {
+                    return (24 * ms) / (ms + 4000)
+                }
+                requestAnimationFrame(function jalan(ms) {
+                    if (el.dataset.lanjut) return
+                    var n = window.rayap(ms)
+                    el.style.setProperty('--p', n.toFixed(2))
+                    angka.textContent = Math.floor(n) + '%'
+                    requestAnimationFrame(jalan)
+                })
+            })()
+        </script>
+        <div id="root"></div>
+        <!-- JavaScript mati: dunia 3D tidak bisa jalan, arahkan ke versi biasa -->
+        <noscript>
+            <div style="max-width: 34rem; padding: 16vh 8vw; color: #eef3fb; font: 1.05rem/1.6 system-ui, sans-serif">
+                <h1 style="margin: 0 0 0.3em; font-size: 2.4rem; line-height: 1.1">Andi Handika</h1>
+                <p>IT Support Perbankan &amp; Frontend Web — BRI KC Jakarta Jelambar.</p>
+                <p>
+                    Dunia 3D di halaman ini butuh JavaScript. Lihat profil di
+                    <a style="color: #9db8ff" href="https://github.com/andihandika1929-ctrl">GitHub</a>.
+                </p>
+            </div>
+        </noscript>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

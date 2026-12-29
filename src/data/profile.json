@@ -1,0 +1,478 @@
+{
+    "identity": {
+        "name": "Andi Handika",
+        "role": "IT Support Perbankan & Frontend Web",
+        "coreStack": ["LAN / Core Banking", "Vue.js", "PHP & MySQL"],
+        "headline": "Petugas Laporan, Arsip, dan IT di BRI KC Jakarta Jelambar, asal Kota Serang, Banten.",
+        "summary": "Menjaga stabilitas jaringan core banking, perangkat operasional cabang, hingga membangun aplikasi web internal secara mandiri.",
+        "status": "Aktif bertugas di PT Bank Rakyat Indonesia (Persero) Tbk — KC Jakarta Jelambar.",
+        "location": "Jakarta Barat",
+        "origin": "Kota Serang, Banten"
+    },
+    "seo": {
+        "title": "Andi Handika — IT Support Perbankan & Frontend Web",
+        "description": "Portofolio 3D Andi Handika — Petugas Laporan, Arsip, dan IT di BRI KC Jakarta Jelambar. IT Support Perbankan, Infrastruktur Jaringan, Server, dan Pengembangan Web."
+    },
+    "contacts": [
+        {
+            "id": "email",
+            "label": "Email",
+            "text": "andihandika1929@gmail.com",
+            "href": "mailto:andihandika1929@gmail.com"
+        },
+        {
+            "id": "whatsapp",
+            "label": "WhatsApp",
+            "text": "+62 812-1852-0873",
+            "href": "https://wa.me/6281218520873"
+        },
+        {
+            "id": "linkedin",
+            "label": "LinkedIn",
+            "text": "linkedin.com/in/andihandika",
+            "href": "https://linkedin.com/in/andihandika"
+        },
+        {
+            "id": "github",
+            "label": "GitHub",
+            "text": "github.com/andihandika1929-ctrl",
+            "href": "https://github.com/andihandika1929-ctrl"
+        }
+    ],
+    "site": {
+        "label": "GitHub",
+        "href": "https://github.com/andihandika1929-ctrl"
+    },
+    "skills": {
+        "mostUsed": [
+            "Jaringan LAN / WLAN",
+            "Vue.js",
+            "PHP & MySQL",
+            "Tailwind CSS",
+            "Core Banking Support",
+            "IP Management",
+            "RESTful API"
+        ],
+        "groups": [
+            {
+                "id": "jaringan",
+                "label": "Infrastruktur & Jaringan",
+                "items": [
+                    "Troubleshooting Hardware/Software",
+                    "Jaringan LAN / WLAN",
+                    "IP Address Management",
+                    "E-Channel & Mesin EDC",
+                    "Monitoring Telekomunikasi"
+                ]
+            },
+            {
+                "id": "perbankan",
+                "label": "Operasional Perbankan",
+                "items": [
+                    "Core Banking Support",
+                    "Backup Rekaman CCTV",
+                    "Opname Fisik Kas ATM/CRM",
+                    "Laporan & Arsip IT",
+                    "Printer Validasi & Passbook"
+                ]
+            },
+            {
+                "id": "frontend",
+                "label": "Web Development",
+                "items": [
+                    "Vue.js",
+                    "Tailwind CSS",
+                    "JavaScript (ES6+)",
+                    "HTML5",
+                    "CSS3"
+                ]
+            },
+            {
+                "id": "backend",
+                "label": "Backend & Basis Data",
+                "items": [
+                    "PHP",
+                    "MySQL Database",
+                    "RESTful API",
+                    "Deteksi Network Looping"
+                ]
+            },
+            {
+                "id": "tools",
+                "label": "Administrasi & Tools",
+                "items": [
+                    "Microsoft Excel",
+                    "Microsoft Word",
+                    "Git & GitHub",
+                    "Tools Internal Cabang"
+                ]
+            }
+        ]
+    },
+    "worlds": {
+        "worldAwak": {
+            "title": "BRI KC Jelambar",
+            "description": "Monitoring LAN & IP Management Cabang",
+            "period": "Agu 2024 – Sekarang",
+            "context": "PT Bank Rakyat Indonesia (Persero) Tbk — KC Jakarta Jelambar",
+            "problem": "Potensi network looping dan alokasi alamat IP yang tidak terpetakan rapi dapat mengganggu stabilitas jaringan LAN, core banking, hingga transaksi kasir di lingkungan kantor cabang.",
+            "solution": "Aplikasi web internal cabang untuk pemantauan jaringan dan tata kelola IP perangkat.",
+            "solutionPoints": [
+                "Deteksi dini potensi network looping secara real-time untuk menjaga stabilitas core banking.",
+                "Pemetaan alokasi IP seluruh perangkat kerja: PC, printer validasi/passbook, scanner, EDC, dan e-channel.",
+                "Mendukung fast-response troubleshooting perangkat operasional pekerja cabang.",
+                "Terintegrasi dengan rutinitas operasional: konfigurasi EDC, backup CCTV standar audit, serta opname kas ATM/CRM (dual control)."
+            ],
+            "result": "Gangguan jaringan terdeteksi lebih cepat, pemetaan IP perangkat cabang tertib, dan operasional harian dari ruang server hingga layanan nasabah berjalan lancar.",
+            "tech": [
+                "LAN / WLAN",
+                "IP Management",
+                "Core Banking",
+                "Konfigurasi EDC",
+                "Opname ATM/CRM",
+                "Backup CCTV",
+                "JavaScript",
+                "PHP",
+                "MySQL"
+            ],
+            "links": {
+                "demo": null,
+                "github": "https://github.com/andihandika1929-ctrl"
+            },
+            "live": true,
+            "note": "aktif digunakan di cabang",
+            "images": [
+                {
+                    "file": "awak-02",
+                    "label": "Monitoring LAN & IP",
+                    "alt": "Tampilan pemantauan perangkat jaringan LAN dan alokasi IP cabang.",
+                    "width": 1440,
+                    "height": 900
+                },
+                {
+                    "file": "awak-04",
+                    "label": "Deteksi Network Looping",
+                    "alt": "Status pemantauan stabilitas jaringan dan deteksi network looping.",
+                    "width": 1440,
+                    "height": 900
+                },
+                {
+                    "file": "awak-07",
+                    "label": "Dashboard Operasional",
+                    "alt": "Ringkasan status perangkat EDC, ATM/CRM, dan backup CCTV cabang.",
+                    "width": 1440,
+                    "height": 900
+                },
+                {
+                    "file": "awak-10",
+                    "label": "Log & Arsip IT",
+                    "alt": "Riwayat pemeliharaan perangkat dan arsip pelaporan operasional IT.",
+                    "width": 1440,
+                    "height": 900
+                }
+            ],
+            "shots": {
+                "menu": { "file": "awak-02", "label": "Pemetaan IP perangkat" },
+                "pesanan": { "file": "awak-02", "label": "Monitoring status LAN" },
+                "qris": { "file": "awak-04", "label": "Deteksi network looping" },
+                "dashboard": { "file": "awak-07", "label": "Dashboard operasional cabang" }
+            },
+            "layers": {
+                "ui": {
+                    "text": "Antarmuka monitoring LAN & pemetaan IP cabang",
+                    "detail": null
+                },
+                "database": {
+                    "text": "MySQL Database",
+                    "detail": "Tabel alokasi IP PC, printer validasi/passbook, scanner, EDC, dan log jaringan"
+                },
+                "backend": {
+                    "text": "PHP, deteksi network looping real-time, pelaporan arsip IT",
+                    "detail": null
+                },
+                "frontend": {
+                    "text": "JavaScript, HTML5, CSS3 responsif untuk fast-response troubleshooting",
+                    "detail": null
+                },
+                "deploy": {
+                    "text": "Intranet Cabang",
+                    "detail": "BRI KC Jakarta Jelambar"
+                }
+            }
+        },
+        "worldRoutinely": {
+            "title": "Portal & Event Tools",
+            "description": "Portal SOP cabang, Spin Wheel BCF, & Web Duck Race",
+            "period": "2024 – Sekarang",
+            "context": "Pengembangan aplikasi web internal & mandiri",
+            "problem": "Rujukan SOP teknis dan kontak internal tersebar di berbagai file, sementara acara cabang seperti BCF dan sharing session membutuhkan media undian yang transparan dan interaktif.",
+            "solution": "Membangun Portal Informasi Internal Cabang, Spin Wheel Grand Prize untuk program BCF, dan Web Duck Race interaktif pengacak giliran sharing session.",
+            "solutionPoints": [],
+            "result": "Informasi operasional terpusat dalam satu portal cabang dan acara internal berjalan jauh lebih seru. Turut membangun Sistem Informasi Perpustakaan (SMAN 6 Kota Serang) dan Web E-Commerce Suku Cadang Komputer.",
+            "tech": [
+                "Vue.js",
+                "Tailwind CSS",
+                "JavaScript",
+                "PHP",
+                "MySQL",
+                "RESTful API",
+                "Microsoft Excel"
+            ],
+            "links": {
+                "demo": null,
+                "github": "https://github.com/andihandika1929-ctrl"
+            },
+            "live": true,
+            "note": "digunakan internal cabang",
+            "images": [
+                {
+                    "file": "kelarin-02",
+                    "label": "Portal SOP & Direktori",
+                    "alt": "Portal rujukan SOP teknis harian dan direktori kontak internal cabang.",
+                    "width": 520,
+                    "height": 970
+                },
+                {
+                    "file": "kelarin-03",
+                    "label": "Spin Wheel BCF",
+                    "alt": "Aplikasi web interaktif Spin Wheel Grand Prize untuk program BCF.",
+                    "width": 520,
+                    "height": 970
+                },
+                {
+                    "file": "kelarin-04",
+                    "label": "Web Duck Race",
+                    "alt": "Aplikasi gamification Web Duck Race pengacak giliran sharing session.",
+                    "width": 520,
+                    "height": 970
+                }
+            ],
+            "shots": {
+                "ai": { "file": "kelarin-03", "label": "Spin Wheel Grand Prize" },
+                "kalender": { "file": "kelarin-04", "label": "Web Duck Race interaktif" }
+            },
+            "layers": {
+                "ui": {
+                    "text": "Portal SOP cabang, Spin Wheel BCF, & Web Duck Race",
+                    "detail": null
+                },
+                "database": {
+                    "text": "MySQL & Direktori Internal",
+                    "detail": "Sentralisasi SOP teknis harian, kontak internal, katalog perpustakaan & e-commerce"
+                },
+                "backend": {
+                    "text": "PHP, MySQL, RESTful API",
+                    "detail": null
+                },
+                "frontend": {
+                    "text": "Vue.js, Tailwind CSS, JavaScript",
+                    "detail": null
+                },
+                "deploy": {
+                    "text": "Operasional & Event Cabang",
+                    "detail": "BRI KC Jakarta Jelambar"
+                }
+            }
+        }
+    },
+    "experience": [
+        {
+            "id": "bri",
+            "role": "Petugas Laporan, Arsip, dan IT",
+            "org": "PT Bank Rakyat Indonesia (Persero) Tbk — KC Jakarta Jelambar",
+            "place": "Jakarta Barat",
+            "period": "Agustus 2024 – Sekarang",
+            "short": "BRI KC Jakarta Jelambar",
+            "points": [
+                "Menjaga stabilitas jaringan LAN, sistem aplikasi perbankan, serta fast-response troubleshooting perangkat operasional (PC, printer validasi/passbook, scanner).",
+                "Konfigurasi IP & pemeliharaan mesin EDC, backup berkala rekaman CCTV sesuai standar audit, serta pendampingan opname fisik kas ATM/CRM bersama tim CRO (dual control).",
+                "Mengelola arsip & pelaporan operasional IT serta membangun aplikasi web internal (Monitoring LAN/IP, Portal SOP, Spin Wheel BCF, & Web Duck Race)."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "id": "unsera",
+            "kind": "kuliah",
+            "name": "S1 Teknik Informatika (S.Kom)",
+            "org": "Universitas Serang Raya",
+            "place": "Kota Serang, Banten",
+            "period": "Okt 2018 – Okt 2022",
+            "detail": "IPK 3.21 / 4.00 — fondasi jaringan, basis data, dan pengembangan web.",
+            "short": "Universitas Serang Raya"
+        },
+        {
+            "id": "sma",
+            "kind": "sekolah",
+            "name": "SMA Negeri 2 Kota Serang",
+            "org": null,
+            "place": "Kota Serang",
+            "period": "Lulus 2018",
+            "detail": "Jurusan IPS",
+            "short": "SMAN 2 Kota Serang"
+        }
+    ],
+    "selfTaught": "Memadukan keandalan operasional IT perbankan dengan pengembangan web internal secara mandiri.",
+    "certificates": [],
+    "origin": {
+        "title": "Dari Serang ke Jakarta",
+        "text": "Menamatkan SMA dan kuliah S1 Teknik Informatika di Universitas Serang Raya (Serang, Banten), lalu merantau ke Jakarta untuk berkarir sebagai IT Support Perbankan di BRI KC Jakarta Jelambar.",
+        "region": "Banten & Jakarta",
+        "places": [
+            {
+                "name": "Masjid Agung Banten",
+                "area": "Serang · Kota Asal",
+                "photo": {
+                    "file": "polaroid-banten.jpg",
+                    "source": "Masjid Agung Banten",
+                    "url": "https://commons.wikimedia.org",
+                    "author": "Wikimedia Commons",
+                    "license": "CC BY-SA"
+                }
+            },
+            {
+                "name": "Keraton Kaibon",
+                "area": "Cagar Budaya Serang",
+                "photo": {
+                    "file": "polaroid-kaibon.jpg",
+                    "source": "Keraton Kaibon",
+                    "url": "https://commons.wikimedia.org",
+                    "author": "Wikimedia Commons",
+                    "license": "CC BY-SA"
+                }
+            },
+            {
+                "name": "Kota Serang, Banten",
+                "area": "SMAN 2 & UNSERA (2022)",
+                "photo": {
+                    "file": "polaroid-serang.jpg",
+                    "source": "Kota Serang, Banten",
+                    "url": "https://commons.wikimedia.org",
+                    "author": "Wikimedia Commons",
+                    "license": "CC BY-SA"
+                }
+            },
+            {
+                "name": "Monumen Nasional",
+                "area": "Langkah Karir di Jakarta",
+                "photo": {
+                    "file": "polaroid-monas.jpg",
+                    "source": "Monumen Nasional",
+                    "url": "https://commons.wikimedia.org",
+                    "author": "Wikimedia Commons",
+                    "license": "CC BY-SA"
+                }
+            },
+            {
+                "name": "BRI KC Jelambar",
+                "area": "Agu 2024 – Sekarang",
+                "photo": {
+                    "file": "polaroid-bri.jpg",
+                    "source": "BRI KC Jakarta Jelambar",
+                    "url": "https://bri.co.id",
+                    "author": "Andi Handika",
+                    "license": "Dokumentasi pribadi"
+                }
+            }
+        ],
+        "timeline": [
+            "sma",
+            "unsera",
+            "bri"
+        ]
+    },
+    "credits": [
+        {
+            "what": "Engine & Arsitektur 3D Open-Source",
+            "source": "web_portofolio_alwahibiwafi_3D",
+            "url": "https://github.com/alwahibiwafi07-ship-it/web_portofolio_alwahibiwafi_3D",
+            "author": "Alwahibi Wafi",
+            "license": "Open Source"
+        },
+        {
+            "what": "Langit, tekstur, dan perabot",
+            "source": "Poly Haven",
+            "url": "https://polyhaven.com",
+            "author": "Poly Haven",
+            "license": "CC0"
+        }
+    ],
+    "ui": {
+        "hero": {
+            "greeting": "Halo, saya",
+            "projects": "Lihat proyek",
+            "contact": "Hubungi saya",
+            "scrollHint": "Gulir untuk masuk"
+        },
+        "loader": {
+            "slow": "Menyiapkan adegan berikutnya",
+            "failed": "Perangkat ini belum bisa menampilkan versi 3D."
+        },
+        "world": {
+            "count": "Proyek",
+            "of": "dari",
+            "problem": "Masalah",
+            "solution": "Solusi",
+            "result": "Hasil",
+            "tech": "Tech stack",
+            "demo": "Buka demo",
+            "github": "Lihat kode",
+            "live": "Aktif",
+            "notLive": "Internal",
+            "layers": "Lapisan aplikasi"
+        },
+        "layers": {
+            "ui": "Desain UI",
+            "database": "Database",
+            "backend": "Backend/LAN",
+            "frontend": "Frontend",
+            "deploy": "Deploy"
+        },
+        "skills": {
+            "title": "Skill & tech stack",
+            "mostUsed": "Fokus utama"
+        },
+        "about": {
+            "title": "Tentang saya",
+            "experience": "Pengalaman",
+            "education": "Pendidikan",
+            "certificates": "Sertifikat"
+        },
+        "origin": {
+            "timeline": "Perjalanan"
+        },
+        "contact": {
+            "title": "Mari terhubung.",
+            "location": "Domisili",
+            "credits": "Kredit foto & data",
+            "close": "Tutup"
+        },
+        "nav": {
+            "label": "Navigasi situs",
+            "progress": "Bagian perjalanan",
+            "home": "Kembali ke awal",
+            "stops": {
+                "hero": "Awal",
+                "worldAwak": "BRI Jelambar",
+                "worldRoutinely": "Portal & Tools",
+                "tunnel": "Skill",
+                "about": "Tentang",
+                "origin": "Perjalanan",
+                "contact": "Kontak"
+            },
+            "open": "Buka menu",
+            "close": "Tutup menu",
+            "projects": "Proyek",
+            "skip": "Lewati perjalanan"
+        },
+        "viewer": {
+            "enlarge": "Perbesar",
+            "image": "gambar",
+            "close": "Tutup gambar",
+            "prev": "Gambar sebelumnya",
+            "next": "Gambar berikutnya",
+            "hint": "Cubit untuk memperbesar, geser untuk melihat bagian lain."
+        },
+        "newTab": "(membuka tab baru)"
+    }
+}

@@ -1,0 +1,2028 @@
+/* tulisan di atas film. tanpa kotak: yang membuatnya terbaca adalah gelap lembut di belakangnya,
+   digambar di dalam filmnya sendiri (uGelap di fx/Post.ts) */
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.ikon {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+}
+
+/* ---------- panel ---------- */
+
+.tulisan {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    height: 100svh;
+    pointer-events: none;
+}
+
+.panel {
+    position: absolute;
+    top: 50%;
+    width: min(34rem, 38vw);
+    transform: translateY(-50%);
+    visibility: hidden;
+    transition: visibility 0s 0.45s;
+    text-wrap: pretty;
+}
+
+.panel.is-on {
+    visibility: visible;
+    transition-delay: 0s;
+    pointer-events: auto;
+}
+
+.di-kiri {
+    left: var(--tepi);
+}
+
+.di-kanan {
+    right: max(var(--tepi), 7vw);
+}
+
+/* nama di pembuka lebih lebar dari panel lain di monitor besar */
+.hero {
+    width: min(40rem, 44vw);
+}
+
+/* tiap baris naik pelan bergantian, dan menghilang lebih cepat */
+.panel > *,
+.panel .teknologi li {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 0.35s ease,
+        transform 0.45s ease;
+}
+
+.panel.is-on > *,
+.panel.is-on .teknologi li {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.8s ease calc(var(--i, 0) * 80ms + 80ms),
+        transform 1s var(--luncur) calc(var(--i, 0) * 80ms + 80ms);
+}
+
+.panel > .judul {
+    transform: none;
+}
+
+.tirai {
+    display: block;
+    overflow: hidden;
+    /* ruang untuk ekor huruf supaya tidak terpotong */
+    padding: 0.06em 0.04em 0.05em 0;
+    margin: -0.06em 0 -0.05em;
+}
+
+.tirai > span {
+    display: block;
+    transform: translateY(112%);
+    transition: transform 0.45s ease-in;
+}
+
+.is-on .tirai > span {
+    transform: none;
+    transition: transform 1.15s var(--luncur) calc(var(--i, 0) * 110ms + 60ms);
+}
+
+/* ---------- huruf ---------- */
+
+.judul {
+    font-family: var(--judul);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.98;
+    letter-spacing: 0.008em;
+    text-wrap: balance;
+}
+
+.raksasa {
+    font-size: min(9.6vw, 21svh, 11rem);
+}
+
+/* pembuka: gaya hurufnya sama dengan website profesional */
+.sapaan {
+    font-family: var(--sapa);
+    font-size: clamp(1.9rem, 2.7vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--accent-ink);
+}
+
+.noktah {
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.07em;
+    background: var(--accent);
+}
+
+.inti {
+    margin-top: 0.35rem;
+    font-size: clamp(0.82rem, 0.95vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.besar {
+    font-size: clamp(3rem, 6.2vw, 6.6rem);
+}
+
+.sedang {
+    font-size: clamp(2.5rem, 4.6vw, 5rem);
+}
+
+.kecil {
+    font-size: 1.6rem;
+}
+
+.peran {
+    margin-top: 1.1rem;
+    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+.nomor {
+    margin-bottom: 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+.pembuka {
+    margin-top: 0.85rem;
+    max-width: 30rem;
+    font-size: clamp(1rem, 1.22vw, 1.18rem);
+    line-height: 1.6;
+    color: var(--fg);
+}
+
+
+.meta {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+/* titik pemisah antar keterangan */
+.meta > span:not(:first-child)::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    margin: 0 0.65em 0.22em;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.sub {
+    margin-top: 1.35rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--accent-ink);
+}
+
+.kuat {
+    font-weight: 600;
+    color: var(--fg);
+}
+
+.redup {
+    color: var(--muted);
+}
+
+/* ---------- lapisan yang sedang dibangun ---------- */
+
+.lapisan {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-width: 28rem;
+    margin-top: 2.1rem;
+    padding-bottom: 7.4rem;
+}
+
+.lapisan-garis {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(190 210 240 / 0.24);
+    overflow: hidden;
+}
+
+.lapisan-garis i {
+    display: block;
+    height: 100%;
+    background: var(--accent-ink);
+    transform-origin: left;
+    transform: scaleX(clamp(0, calc(var(--v, 0) - var(--i)), 1));
+}
+
+.lapisan-isi {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.35s ease;
+}
+
+.is-kini > .lapisan-isi {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.5s ease 0.18s,
+        transform 0.7s var(--luncur) 0.18s;
+}
+
+.lapisan-nama {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--fg);
+}
+
+.lapisan-isi .redup {
+    margin-top: 0.2rem;
+    font-size: 0.86rem;
+}
+
+/* ---------- panel bacaan ---------- */
+
+.baca {
+    width: min(35rem, 40vw);
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: #dbe5f3;
+}
+
+.baca .sub + p {
+    margin-top: 0.3rem;
+}
+
+.butir {
+    margin-top: 0.7rem;
+    display: grid;
+    gap: 0.42rem;
+    color: #cdd9ea;
+}
+
+.butir li {
+    position: relative;
+    padding-left: 1.05rem;
+}
+
+.butir li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 6px;
+    height: 1.5px;
+    background: var(--accent);
+}
+
+.teknologi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 0.55rem;
+}
+
+.teknologi li {
+    padding: 0.22rem 0.62rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgb(var(--gelap) / 0.45);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--fg);
+}
+
+.aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 0.8rem;
+    margin-top: 1.6rem;
+}
+
+.tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.25rem;
+    border: 1px solid rgb(176 200 236 / 0.34);
+    border-radius: 8px;
+    background: rgb(var(--gelap) / 0.45);
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--fg);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tombol:hover {
+    border-color: var(--accent);
+    background: rgb(16 32 57 / 0.8);
+}
+
+.tombol.utama {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+    color: #fff;
+}
+
+.tombol.utama:hover {
+    background: var(--accent-hover);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6f7f98;
+}
+
+.status.is-hidup {
+    color: #b9f5cd;
+}
+
+.status.is-hidup::before {
+    background: #4ade80;
+}
+
+.tautan {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: inherit;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: rgb(156 192 255 / 0.4);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.tautan:hover {
+    text-decoration-color: currentColor;
+}
+
+/* ---------- HP tegak: satu gambar aplikasi selebar layar (Gambar.tsx) ---------- */
+
+.gambar {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    visibility: hidden;
+    transition: visibility 0s 0.2s;
+}
+
+.gambar.is-on {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* setinggi layar penuh, sampai ke belakang bilah alamat browser */
+.gambar-bingkai {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+}
+
+/* begitu kamera berangkat lagi, gambar ini langsung hilang dan yang di dunia 3d meneruskan */
+.gambar-asli {
+    position: absolute;
+    overflow: hidden;
+    opacity: 0;
+    cursor: zoom-in;
+    touch-action: manipulation;
+}
+
+.is-on .gambar-asli {
+    pointer-events: auto;
+}
+
+.is-on .gambar-asli.is-siap {
+    opacity: 1;
+    transition: opacity 0.28s ease;
+}
+
+.gambar-asli img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* putih di dunia 3d sedikit lebih redup dari putih layar. disamakan, jadi pergantiannya tidak terlihat */
+.gambar-asli::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.047);
+}
+
+.keterangan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 34px var(--tepi) calc(28px + env(safe-area-inset-bottom));
+    background: linear-gradient(rgb(var(--gelap) / 0), rgb(var(--gelap) / 0.97) 36px);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.is-on > .keterangan {
+    opacity: 1;
+    transition: opacity 0.4s ease 0.1s;
+}
+
+/* lanjutan gelapnya di belakang bilah alamat */
+.keterangan::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 30vh;
+    background: rgb(var(--gelap) / 0.97);
+}
+
+.keterangan p {
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.keterangan span {
+    display: block;
+    font-size: 0.82rem;
+}
+
+.keterangan strong {
+    font-size: 1.05rem;
+}
+
+.keterangan .tombol {
+    flex: none;
+    padding: 0.62rem 0.95rem;
+    font-size: 0.9rem;
+}
+
+.is-on > .keterangan .tombol {
+    pointer-events: auto;
+}
+
+/* garis kecil di bawah: langkah ke berapa dari bagian ini */
+.langkah {
+    position: absolute;
+    left: var(--tepi);
+    right: var(--tepi);
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.langkah.is-on {
+    opacity: 1;
+}
+
+.langkah li {
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(190 210 240 / 0.26);
+    transition: background 0.35s ease;
+}
+
+.langkah .is-lewat {
+    background: var(--accent-ink);
+}
+
+/* ---------- gambar dibuka penuh (Penampil.tsx) ---------- */
+
+.penampil {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.penampil[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.penampil header,
+.penampil footer {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: calc(0.5rem + env(safe-area-inset-top)) var(--tepi) 0.5rem;
+}
+
+.penampil footer {
+    padding: 0.6rem var(--tepi) calc(0.6rem + env(safe-area-inset-bottom));
+}
+
+.penampil header p {
+    line-height: 1.35;
+}
+
+.penampil header span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.penampil .tutup-menu {
+    display: block;
+    flex: none;
+}
+
+.penampil-wadah {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: rgb(var(--gelap));
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+.penampil-wadah img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    background-size: 100% 100%;
+    transform-origin: 0 0;
+}
+
+.penampil footer p {
+    flex: 1;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--muted);
+}
+
+.penampil footer button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.penampil footer svg {
+    width: 22px;
+}
+
+/* ---------- tentang & asal ---------- */
+
+.riwayat {
+    font-size: 0.95rem;
+}
+
+.riwayat .sub {
+    margin-top: 1.3rem;
+}
+
+.riwayat .kuat {
+    margin-top: 0.25rem;
+    font-size: 1.05rem;
+}
+
+.riwayat .meta {
+    margin-top: 0.1rem;
+}
+
+.riwayat > .tautan {
+    margin-top: 0.7rem;
+    text-align: left;
+}
+
+/* judul sertifikatnya bisa dua baris: ikonnya ikut di ujung tulisan */
+.riwayat > button.tautan {
+    display: block;
+}
+
+.riwayat > button.tautan .ikon {
+    display: inline-block;
+    margin-left: 0.4rem;
+    vertical-align: -0.18em;
+}
+
+.panel > .ketuk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 44svh;
+    cursor: zoom-in;
+}
+
+/* garis perjalanan dari Solok ke Depok */
+.jalur {
+    position: relative;
+    margin-top: 1.6rem;
+    display: grid;
+    gap: 0.95rem;
+}
+
+.jalur::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.7em;
+    bottom: 1.6em;
+    width: 1px;
+    /* warna polos: gradasi pertama di halaman membuat browser tersendat 0,2 detik */
+    background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.jalur li {
+    position: relative;
+    padding-left: 1.7rem;
+}
+
+.jalur li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.52em;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--accent-ink);
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.jalur li:last-child::before {
+    background: var(--accent-ink);
+}
+
+.jalur .meta {
+    margin-top: 0;
+}
+
+/* ---------- kontak ---------- */
+
+.kontak {
+    margin-top: 1.7rem;
+    border-top: 1px solid var(--line);
+}
+
+.kontak li {
+    border-bottom: 1px solid var(--line);
+}
+
+.kontak a {
+    display: grid;
+    grid-template-columns: 6.4rem 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.78rem 0.2rem;
+    text-decoration: none;
+    transition: padding 0.4s var(--luncur);
+}
+
+.kontak-nama {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.kontak-isi {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.kontak .ikon {
+    color: var(--muted);
+    transition:
+        transform 0.3s var(--luncur),
+        color 0.2s ease;
+}
+
+.kontak a:hover {
+    padding-left: 0.7rem;
+}
+
+.kontak a:hover .kontak-isi,
+.kontak a:hover .ikon {
+    color: var(--accent-ink);
+}
+
+.kontak a:hover .ikon {
+    transform: translate(2px, -2px);
+}
+
+.kaki {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1.6rem;
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- petunjuk gulir ---------- */
+
+.gulir {
+    position: absolute;
+    left: var(--tepi);
+    bottom: clamp(18px, 4.6vh, 46px);
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.9rem;
+    color: var(--fg);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.gulir.is-on {
+    opacity: 1;
+    transition-delay: 1.2s;
+}
+
+.gulir-garis {
+    position: relative;
+    width: 1px;
+    height: 44px;
+    background: rgb(190 210 240 / 0.28);
+    overflow: hidden;
+}
+
+.gulir-garis::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 45%;
+    background: var(--fg);
+    animation: turun 2.2s var(--luncur) infinite;
+}
+
+@keyframes turun {
+    from {
+        transform: translateY(-110%);
+    }
+    to {
+        transform: translateY(240%);
+    }
+}
+
+/* ---------- papan skill versi tulisan (layar kecil) ---------- */
+
+.papan > div {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* ---------- label di bangunan ---------- */
+
+.label {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.label > div {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    opacity: 0.02;
+    will-change: transform;
+}
+
+.label-titik {
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 0 0 4px rgb(255 255 255 / 0.22),
+        0 0 16px rgb(4 9 20 / 0.7);
+}
+
+/* garis miring dari titik ke tulisan */
+.label-miring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--pj);
+    height: 1px;
+    background: #fff;
+    transform-origin: left center;
+    transform: rotate(var(--sudut)) scaleX(var(--k));
+}
+
+.label span {
+    position: absolute;
+    left: 26px;
+    top: var(--dy);
+    padding: 0 0 0.28rem 0.5rem;
+    min-width: var(--sisi);
+    border-bottom: 1px solid #fff;
+    transform: translateY(-100%);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #fff;
+    text-shadow:
+        0 0 14px rgb(4 9 20 / 0.95),
+        0 1px 3px rgb(4 9 20 / 0.8);
+}
+
+.label [data-sisi='kiri'] span {
+    transform: translateY(-100%) scaleX(-1);
+    text-align: right;
+    padding: 0 0.5rem 0.28rem 0;
+}
+
+/* ---------- kepala halaman ---------- */
+
+.kepala {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem var(--tepi);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+        opacity 0.8s ease 0.6s,
+        transform 0.9s var(--luncur) 0.6s;
+    pointer-events: none;
+}
+
+.kepala.is-on {
+    opacity: 1;
+    transform: none;
+}
+
+.kepala.is-on > * {
+    pointer-events: auto;
+}
+
+/* gelap tipis di tepi atas supaya menu terbaca di atas langit terang */
+.kepala::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -46px;
+    z-index: -1;
+    background: linear-gradient(rgb(var(--gelap) / 0.62), rgb(var(--gelap) / 0.28) 55%, transparent);
+}
+
+/* satu gambar memenuhi layar HP: gelapnya berhenti di tepi atas gambar */
+.kepala.is-gambar::before {
+    bottom: -4px;
+}
+
+.merek {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: #fff;
+}
+
+.merek svg {
+    height: 24px;
+    width: auto;
+}
+
+.merek span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+        opacity 0.4s ease,
+        transform 0.6s var(--luncur);
+}
+
+.merek.is-nama span {
+    opacity: 1;
+    transform: none;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.1vw, 2.1rem);
+    font-size: 0.94rem;
+    font-weight: 500;
+}
+
+.menu button {
+    position: relative;
+    padding: 0.45rem 0;
+    color: #e3ebf7;
+    transition: color 0.2s ease;
+}
+
+.menu button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent-ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--luncur);
+}
+
+.menu button:hover {
+    color: #fff;
+}
+
+.menu button:hover::after,
+.menu button[aria-current]::after {
+    transform: none;
+}
+
+.menu .tombol {
+    padding: 0.56rem 1rem;
+    font-size: 0.9rem;
+}
+
+.buka-menu,
+.tutup-menu {
+    display: none;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+}
+
+.buka-menu i,
+.tutup-menu i {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    border-radius: 1px;
+    background: #fff;
+}
+
+.buka-menu i:first-child {
+    top: 17px;
+}
+
+.buka-menu i:last-child {
+    top: 25px;
+}
+
+.tutup-menu i {
+    top: 21px;
+    transform: rotate(45deg);
+}
+
+.tutup-menu i:last-child {
+    transform: rotate(-45deg);
+}
+
+/* ---------- titik navigasi di tepi kanan ---------- */
+
+.titik {
+    position: fixed;
+    right: clamp(12px, 1.7vw, 30px);
+    top: 50%;
+    z-index: 4;
+    display: grid;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.9s ease 0.9s;
+    pointer-events: none;
+}
+
+.titik.is-on {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.titik button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.7rem;
+    height: 30px;
+    padding: 0 6px;
+}
+
+.titik span {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #fff;
+    opacity: 0;
+    transform: translateX(6px);
+    text-shadow: 0 0 12px rgb(4 9 20 / 0.95);
+    transition:
+        opacity 0.25s ease,
+        transform 0.4s var(--luncur);
+    pointer-events: none;
+}
+
+.titik i {
+    width: 14px;
+    height: 2px;
+    border-radius: 1px;
+    background: #fff;
+    opacity: 0.5;
+    transition:
+        width 0.45s var(--luncur),
+        opacity 0.3s ease;
+}
+
+.titik button:hover span,
+.titik button:focus-visible span {
+    opacity: 1;
+    transform: none;
+}
+
+.titik button:hover i {
+    opacity: 1;
+}
+
+.titik [aria-current] i {
+    width: 30px;
+    opacity: 1;
+}
+
+/* di pembuka berdampingan dengan petunjuk gulir, setelahnya mengambil tempatnya */
+.lewati {
+    position: fixed;
+    left: var(--tepi);
+    bottom: clamp(18px, 4.6vh, 46px);
+    z-index: 4;
+    height: 44px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #dbe5f3;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.35);
+    text-underline-offset: 5px;
+    text-shadow: 0 0 14px rgb(4 9 20 / 0.9);
+    opacity: 0;
+    transition:
+        opacity 0.5s ease,
+        translate 0.9s var(--luncur);
+    pointer-events: none;
+}
+
+.lewati.is-awal {
+    translate: 11.5rem 0;
+    transition-delay: 1.2s, 0s;
+}
+
+.lewati.is-on {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lewati:hover {
+    color: #fff;
+    text-decoration-color: currentColor;
+}
+
+/* hanya untuk HP rebah, lihat di bawah */
+.perbesar {
+    display: none;
+}
+
+/* ---------- jendela kredit & menu hp ---------- */
+
+.jendela {
+    width: min(34rem, calc(100vw - 40px));
+    max-height: min(80svh, 44rem);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--fg);
+    text-align: left;
+    overscroll-behavior: contain;
+}
+
+.jendela::backdrop {
+    background: rgb(var(--gelap) / 0.72);
+}
+
+.jendela > div {
+    padding: 1.6rem 1.7rem 1.7rem;
+}
+
+.jendela ul {
+    display: grid;
+    gap: 1rem;
+    margin: 1.2rem 0 1.5rem;
+    font-size: 0.93rem;
+}
+
+.jendela .meta {
+    margin-top: 0.1rem;
+}
+
+.menu-hp {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 5.4rem var(--tepi) 2rem;
+    border: 0;
+    background: rgb(6 13 27 / 0.97);
+    color: var(--fg);
+}
+
+.menu-hp .tutup-menu {
+    display: block;
+    position: absolute;
+    right: var(--tepi);
+    top: 1rem;
+}
+
+.menu-hp ul {
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 2rem;
+}
+
+.menu-hp .judul {
+    padding: 0.25rem 0;
+    font-size: clamp(2rem, 9.5vw, 2.9rem);
+    color: #c3d0e4;
+}
+
+.menu-hp [aria-current] {
+    color: var(--accent-ink);
+}
+
+/* ---------- penutup saat loncat jauh (layar pembuka ada di index.html) ---------- */
+
+.tutup {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+}
+
+.tutup.is-on {
+    opacity: 1;
+    transition: opacity 0.35s ease;
+}
+
+.tutup p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.tutup p.is-on {
+    opacity: 1;
+}
+
+/* ---------- laptop pendek (1366x768) ---------- */
+
+@media (max-width: 1280px) and (min-width: 900px) {
+    .kontak a {
+        grid-template-columns: 5.2rem 1fr auto;
+        gap: 0.6rem;
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-height: 760px) and (min-width: 900px) {
+    .baca,
+    .riwayat {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .butir {
+        gap: 0.28rem;
+        margin-top: 0.5rem;
+    }
+
+    .sub {
+        margin-top: 0.95rem;
+    }
+
+    .besar {
+        font-size: clamp(3rem, 5.4vw, 5rem);
+    }
+
+    .kontak a {
+        padding-block: 0.6rem;
+    }
+
+    .jalur {
+        gap: 0.6rem;
+        margin-top: 1.1rem;
+    }
+}
+
+/* ---------- monitor besar (2K, 4K): semua tulisan ikut membesar ---------- */
+
+@media (min-width: 2200px) and (min-height: 1150px) {
+    :root {
+        font-size: 125%;
+    }
+}
+
+@media (min-width: 3200px) and (min-height: 1700px) {
+    :root {
+        font-size: 180%;
+    }
+}
+
+/* judul "Perjalanan" hanya perlu terlihat di HP, tempat judul besarnya sudah lewat */
+.perjalanan {
+    display: none;
+}
+
+/* ---------- layar kecil: menu masuk ke tombol ---------- */
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+    .menu,
+    .titik,
+    .label {
+        display: none;
+    }
+
+    .buka-menu {
+        display: block;
+    }
+
+    .kepala {
+        padding-block: 0.55rem;
+    }
+
+    .merek.is-nama span {
+        display: none;
+    }
+
+    .lewati,
+    .lewati.is-awal {
+        left: auto;
+        right: calc(var(--tepi) + 50px);
+        top: 0.55rem;
+        bottom: auto;
+        translate: none;
+        font-size: 0.86rem;
+    }
+
+    /* di atas langit yang terang tulisannya tetap terbaca */
+    .lewati {
+        height: 34px;
+        margin-top: 5px;
+        padding: 0 0.85rem;
+        border-radius: 8px;
+        background: rgb(var(--gelap) / 0.5);
+        text-decoration: none;
+        text-shadow: none;
+    }
+
+    /* judul proyek sudah tampil sebelumnya, tempatnya dipakai isi */
+    .baca > .judul {
+        display: none;
+    }
+
+    .baca > .judul + .sub {
+        margin-top: 0;
+    }
+}
+
+/* layar sempit: bagian tentang & asal tampil dalam dua tahap, bergantian bersama gambarnya */
+@media (max-aspect-ratio: 1/1), (max-height: 540px) {
+    .panel[data-langkah='1'] > [data-tahap='2'],
+    .panel[data-langkah='2'] > [data-tahap='1'] {
+        display: none;
+    }
+
+    .panel > [data-tahap] {
+        margin-top: 0;
+    }
+
+    .panel > [data-tahap] + [data-tahap]:not(.jalur) {
+        margin-top: 0.8rem;
+    }
+
+    .panel.is-on[data-langkah] > [data-tahap='2'] {
+        animation: masuk 0.7s var(--luncur);
+    }
+
+    .perjalanan {
+        display: block;
+        margin-top: 0;
+    }
+}
+
+/* ---------- layar tegak (HP, tablet): gambar di atas, tulisan di bawah ---------- */
+
+@media (max-aspect-ratio: 1/1) {
+    .panel,
+    .baca {
+        top: auto;
+        bottom: calc(22px + env(safe-area-inset-bottom));
+        left: var(--tepi);
+        right: var(--tepi);
+        width: auto;
+        max-width: 38rem;
+        transform: none;
+    }
+
+    .raksasa {
+        font-size: min(17.5vw, 10.5svh, 8rem);
+    }
+
+    .besar {
+        font-size: min(13.5vw, 8svh, 6rem);
+    }
+
+    .sedang {
+        font-size: min(11vw, 6.5svh, 4.6rem);
+    }
+
+    .sapaan {
+        font-size: min(7.4vw, 4.4svh, 3rem);
+    }
+
+    .pembuka {
+        margin-top: 0.7rem;
+        line-height: 1.5;
+    }
+
+    .hero {
+        bottom: calc(66px + env(safe-area-inset-bottom));
+    }
+
+    .hero .peran {
+        margin-top: 0.7rem;
+    }
+
+    .hero .aksi {
+        margin-top: 1.1rem;
+        flex-wrap: nowrap;
+    }
+
+    .hero .tombol {
+        flex: 1;
+        max-width: 13rem;
+        padding-block: 0.85rem;
+    }
+
+    .gulir {
+        left: 50%;
+        translate: -50% 0;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        font-size: 0.82rem;
+        gap: 0.7rem;
+    }
+
+    .gulir-garis {
+        height: 26px;
+    }
+
+    /* gambarnya sudah punya layar sendiri, jadi hurufnya bisa lebih besar */
+    .baca {
+        bottom: calc(32px + env(safe-area-inset-bottom));
+        font-size: 1rem;
+        line-height: 1.52;
+    }
+
+    .riwayat {
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+
+    .sub {
+        margin-top: 0.85rem;
+    }
+
+    .baca .sub {
+        margin-top: 1.1rem;
+        font-size: 0.92rem;
+    }
+
+    .baca .aksi {
+        gap: 0.6rem;
+    }
+
+    .baca .tombol {
+        padding: 0.72rem 0.95rem;
+    }
+
+    .nomor {
+        margin-bottom: 0.5rem;
+    }
+
+    .lapisan {
+        max-width: none;
+        margin-top: 1rem;
+        padding-bottom: 5.9rem;
+    }
+
+    .aksi {
+        margin-top: 1.15rem;
+    }
+
+    .kontak {
+        margin-top: 0.9rem;
+    }
+
+    .kontak a {
+        grid-template-columns: 4.9rem 1fr auto;
+        gap: 0.6rem;
+        padding-block: 0.62rem;
+        font-size: 0.93rem;
+        line-height: 1.4;
+    }
+
+    .jalur {
+        gap: 0.55rem;
+        margin-top: 0.6rem;
+    }
+
+    .butir {
+        margin-top: 0.5rem;
+        gap: 0.32rem;
+    }
+
+    .baca .butir li:nth-child(n + 5),
+    .riwayat .butir {
+        display: none;
+    }
+
+    .papan > div {
+        left: var(--tepi);
+        right: var(--tepi);
+        bottom: calc(30px + env(safe-area-inset-bottom));
+        width: auto;
+        height: auto;
+        clip-path: none;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+    }
+
+    .papan > div.is-on {
+        opacity: 1;
+        transition-delay: 0.15s;
+    }
+
+    .papan dt {
+        font-family: var(--judul);
+        font-size: 2rem;
+        text-transform: uppercase;
+        line-height: 1.1;
+    }
+
+    .papan dd {
+        margin-top: 0.4rem;
+        color: #dbe5f3;
+    }
+}
+
+@keyframes masuk {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+/* HP pendek, atau HP biasa yang bilah alamat browsernya sedang tampil */
+@media (max-aspect-ratio: 1/1) and (max-height: 760px) and (max-width: 560px) {
+    .baca {
+        font-size: 0.97rem;
+        line-height: 1.48;
+    }
+
+    .riwayat {
+        font-size: 0.88rem;
+        line-height: 1.45;
+    }
+
+    .baca .sub {
+        margin-top: 0.8rem;
+        font-size: 0.88rem;
+    }
+
+    .baca .butir li:nth-child(n + 4) {
+        display: none;
+    }
+
+    /* daftar teknologi jadi satu paragraf, tempatnya dipakai gambar */
+    .teknologi {
+        display: block;
+        margin-top: 0.15rem;
+        color: #dbe5f3;
+    }
+
+    .teknologi li {
+        display: inline;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 0.92rem;
+    }
+
+    .teknologi li:not(:last-child)::after {
+        content: '\00a0· ';
+        color: var(--muted);
+    }
+
+    .baca .aksi {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        margin-top: 0.85rem;
+    }
+
+    .baca .tombol {
+        gap: 0.35rem;
+        padding: 0.58rem 0.8rem;
+        font-size: 0.87rem;
+        white-space: nowrap;
+    }
+
+    .baca .status {
+        gap: 0.35rem;
+        font-size: 0.82rem;
+    }
+
+    .hero .pembuka {
+        font-size: 0.95rem;
+    }
+
+    .hero .aksi {
+        margin-top: 0.85rem;
+    }
+
+    .kontak a {
+        padding-block: 0.45rem;
+        font-size: 0.88rem;
+    }
+
+    .jalur {
+        gap: 0.4rem;
+    }
+}
+
+/* HP yang sangat kecil */
+@media (max-aspect-ratio: 1/1) and (max-width: 345px) {
+    .baca {
+        font-size: 0.88rem;
+        line-height: 1.45;
+    }
+
+    .baca .aksi {
+        flex-wrap: wrap;
+    }
+
+    .keterangan {
+        gap: 0.6rem;
+    }
+
+    .keterangan span {
+        font-size: 0.76rem;
+        white-space: nowrap;
+    }
+
+    .keterangan .tombol {
+        padding-inline: 0.7rem;
+        font-size: 0.84rem;
+    }
+}
+
+/* tablet tegak: layarnya lebar, semua ukuran ikut membesar */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+    html {
+        font-size: 118%;
+    }
+
+    body {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- HP rebah: tetap berdampingan, hurufnya diperkecil ---------- */
+
+@media (max-width: 899px) and (min-aspect-ratio: 1/1), (max-height: 540px) and (min-aspect-ratio: 1/1) {
+    /* di sebelah kiri "Lewati perjalanan", tepat di atas gambarnya */
+    .perbesar {
+        position: absolute;
+        top: calc(0.55rem + 5px);
+        right: calc(var(--tepi) + 50px + 9.7rem);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        height: 34px;
+        padding: 0 0.85rem;
+        border-radius: 8px;
+        background: rgb(var(--gelap) / 0.5);
+        color: #dbe5f3;
+        font-size: 0.86rem;
+        font-weight: 500;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.4s ease,
+            visibility 0s 0.4s;
+    }
+
+    .perbesar.is-on {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+    }
+
+    .panel,
+    .baca {
+        top: calc(50% + 18px);
+        width: min(46vw, 30rem);
+    }
+
+    .raksasa {
+        font-size: min(9vw, 18svh);
+    }
+
+    .besar {
+        font-size: min(7vw, 16svh);
+    }
+
+    .sedang {
+        font-size: min(6vw, 13svh);
+    }
+
+    .sapaan {
+        font-size: 1.3rem;
+    }
+
+    /* papan di lorong terlalu kecil di HP, isinya ditulis di sudut */
+    .papan > div {
+        left: var(--tepi);
+        bottom: 20px;
+        width: 42vw;
+        height: auto;
+        clip-path: none;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        text-shadow: 0 0 14px rgb(4 9 20 / 0.95);
+    }
+
+    .papan > div.is-on {
+        opacity: 1;
+        transition-delay: 0.15s;
+    }
+
+    .papan dt {
+        font-family: var(--judul);
+        font-size: 1.35rem;
+        text-transform: uppercase;
+        line-height: 1.1;
+    }
+
+    .papan dd {
+        margin-top: 0.2rem;
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .lapisan-isi .redup {
+        display: none;
+    }
+
+    #judul-kontak .tirai {
+        display: inline-block;
+        vertical-align: top;
+    }
+
+    #judul-kontak {
+        font-size: min(6vw, 13.5svh);
+    }
+
+    .peran {
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .inti {
+        margin-top: 0.1rem;
+        font-size: 0.68rem;
+    }
+
+    .pembuka {
+        margin-top: 0.4rem;
+        font-size: 0.86rem;
+        line-height: 1.45;
+    }
+
+    .meta,
+    .kaki {
+        margin-top: 0.3rem;
+        font-size: 0.78rem;
+    }
+
+    .aksi {
+        margin-top: 0.7rem;
+    }
+
+    .tombol {
+        padding: 0.5rem 0.95rem;
+        font-size: 0.84rem;
+    }
+
+    .gulir,
+    .baca .butir,
+    .riwayat .butir {
+        display: none;
+    }
+
+    .baca,
+    .riwayat {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .sub {
+        margin-top: 0.5rem;
+        font-size: 0.78rem;
+    }
+
+    .riwayat .sub {
+        margin-top: 0.6rem;
+    }
+
+    .riwayat .kuat {
+        margin-top: 0.1rem;
+        font-size: 0.88rem;
+    }
+
+    .teknologi {
+        gap: 5px;
+        margin-top: 0.35rem;
+    }
+
+    .teknologi li {
+        padding: 0.08rem 0.45rem;
+        font-size: 0.72rem;
+    }
+
+    .lapisan {
+        margin-top: 0.8rem;
+        padding-bottom: 4.6rem;
+    }
+
+    .lapisan-isi {
+        font-size: 0.82rem;
+    }
+
+    .nomor {
+        margin-bottom: 0.3rem;
+        font-size: 0.8rem;
+    }
+
+    .jalur {
+        gap: 0.22rem;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        line-height: 1.35;
+    }
+
+    .kontak {
+        margin-top: 0.5rem;
+    }
+
+    .kontak a {
+        grid-template-columns: 4.4rem 1fr auto;
+        gap: 0.5rem;
+        padding-block: 0.32rem;
+        font-size: 0.8rem;
+        line-height: 1.35;
+    }
+}
+
+/* HP rebah yang sangat kecil, atau yang bilah alamat browsernya sedang tampil */
+@media (min-aspect-ratio: 1/1) and (max-height: 345px), (min-aspect-ratio: 1/1) and (max-height: 540px) and (max-width: 700px) {
+    .baca {
+        width: 48vw;
+        font-size: 0.77rem;
+        line-height: 1.38;
+    }
+
+    .teknologi {
+        display: block;
+        margin-top: 0.1rem;
+        color: #dbe5f3;
+    }
+
+    .teknologi li {
+        display: inline;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: inherit;
+    }
+
+    .teknologi li:not(:last-child)::after {
+        content: '\00a0· ';
+        color: var(--muted);
+    }
+
+    .baca .aksi {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        margin-top: 0.55rem;
+    }
+
+    .baca .tombol {
+        gap: 0.35rem;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.78rem;
+        white-space: nowrap;
+    }
+
+    .baca .status {
+        font-size: 0.76rem;
+    }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 345px) {
+    .raksasa {
+        font-size: min(8vw, 15.5svh);
+    }
+
+    .besar,
+    #judul-kontak {
+        font-size: min(6vw, 12.5svh);
+    }
+
+    .sapaan {
+        font-size: 1.1rem;
+    }
+
+    .hero .peran,
+    .pembuka {
+        margin-top: 0.25rem;
+    }
+
+    .hero .aksi,
+    .lapisan {
+        margin-top: 0.5rem;
+    }
+
+    .lapisan {
+        padding-bottom: 4.1rem;
+    }
+
+    .baca {
+        font-size: 0.74rem;
+        line-height: 1.35;
+    }
+
+    .baca .sub {
+        margin-top: 0.35rem;
+    }
+
+    .kontak {
+        margin-top: 0.3rem;
+    }
+
+    .kontak a {
+        padding-block: 0.2rem;
+    }
+}
+
+/* gambar dibuka penuh di HP rebah: seluruh tingginya untuk gambar, panahnya di tepi kiri dan kanan */
+@media (min-aspect-ratio: 1/1) and (max-height: 540px) {
+    .penampil header {
+        padding-block: 0;
+    }
+
+    .penampil header p {
+        display: flex;
+        align-items: baseline;
+        gap: 0.8rem;
+    }
+
+    .penampil footer {
+        display: contents;
+    }
+
+    .penampil footer p {
+        display: none;
+    }
+
+    .penampil footer button {
+        position: absolute;
+        top: calc(50% + 22px);
+        left: calc(10px + env(safe-area-inset-left));
+        translate: 0 -50%;
+        background: rgb(var(--gelap) / 0.72);
+    }
+
+    .penampil footer button:last-child {
+        left: auto;
+        right: calc(10px + env(safe-area-inset-right));
+    }
+}
+
+/* ---------- kurangi gerakan ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+    }
+}
