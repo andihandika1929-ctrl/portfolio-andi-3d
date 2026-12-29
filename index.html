@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060d1b" />
+  <meta name="description" content="Portofolio 3D Andi Handika — Petugas Laporan, Arsip, dan IT di BRI KC Jakarta Jelambar. IT Support Perbankan, Infrastruktur Jaringan, Server, dan Frontend Web." />
+  <title>Andi Handika — IT Support Perbankan &amp; Frontend Web</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23060d1b'/%3E%3Cpath d='M8.5 25.5L14.2 10.5L19.8 25.5M10.6 20.6H17.7' fill='none' stroke='%234f8cff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 10.5V25.5M27.8 10.5V25.5M22 18H27.8' fill='none' stroke='%23eef3fa' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
+</head>
+<body>
+  <!-- Preloader 5 Kolom -->
+  <div class="intro" id="preloader" aria-live="polite">
+    <div class="intro-kolom"></div>
+    <div class="intro-kolom"></div>
+    <div class="intro-kolom"></div>
+    <div class="intro-kolom"></div>
+    <div class="intro-kolom"></div>
+    <div class="intro-isi">
+      <div class="intro-nama">ANDI HANDIKA</div>
+      <div class="intro-bar-wrap">
+        <div class="intro-bar" id="preloaderBar"></div>
+      </div>
+      <div class="intro-status" id="preloaderText">MEMUAT DUNIA 3D · 0%</div>
+    </div>
+  </div>
+
+  <!-- Canvas 3D Three.js + Fallback Gradien -->
+  <div class="cadangan" aria-hidden="true"></div>
+  <canvas class="panggung" id="sceneCanvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Transisi Halus Antar Adegan -->
+  <div class="tutup" id="sceneCurtain" aria-hidden="true">
+    <span class="tutup-teks" id="curtainLabel">Menyiapkan adegan berikutnya</span>
+  </div>
+
+  <!-- Pin Label 3D Terproyeksi -->
+  <div class="label-layer" id="labelLayer" aria-hidden="true"></div>
+
+  <!-- Navbar Atas -->
+  <header class="kepala" id="topHeader">
+    <button type="button" class="merek" id="btnHome" aria-label="Kembali ke awal">
+      <svg class="logo-svg" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.45" />
+        <path d="M8.5 25.5 L14.2 10.5 L19.8 25.5 M10.6 20.6 H17.7" fill="none" stroke="#4f8cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22 10.5 V25.5 M27.8 10.5 V25.5 M22 18 H27.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Andi Handika</span>
+    </button>
+
+    <nav class="nav-utama" aria-label="Navigasi utama">
+      <button type="button" class="nav-link" data-jump="1">Karya</button>
+      <button type="button" class="nav-link" data-jump="3">Keahlian</button>
+      <button type="button" class="nav-link" data-jump="4">Tentang</button>
+      <button type="button" class="nav-link" data-jump="5">Perjalanan</button>
+      <button type="button" class="nav-link" data-jump="6">Kontak</button>
+      <button type="button" class="btn-outline" id="btnToggle3D" title="Aktifkan/nonaktifkan mode ringan">Mode Ringan</button>
+    </nav>
+
+    <button type="button" class="btn-menu-hp" id="btnOpenMenu" aria-label="Buka menu navigasi">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Menu Mobile -->
+  <dialog class="menu-hp" id="mobileMenu">
+    <div class="menu-hp-dalam">
+      <div class="menu-hp-atas">
+        <span class="mono-kecil">NAVIGASI PERJALANAN</span>
+        <button type="button" class="btn-tutup" id="btnCloseMenu" aria-label="Tutup menu">Tutup</button>
+      </div>
+      <div class="menu-hp-daftar">
+        <button type="button" class="menu-hp-item" data-jump="0"><span>01</span> Awal</button>
+        <button type="button" class="menu-hp-item" data-jump="1"><span>02</span> BRI KC Jakarta Jelambar</button>
+        <button type="button" class="menu-hp-item" data-jump="2"><span>03</span> Tools Internal &amp; Laporan</button>
+        <button type="button" class="menu-hp-item" data-jump="3"><span>04</span> Keahlian &amp; Tech Stack</button>
+        <button type="button" class="menu-hp-item" data-jump="4"><span>05</span> Tentang Saya</button>
+        <button type="button" class="menu-hp-item" data-jump="5"><span>06</span> Dari Serang ke Jakarta</button>
+        <button type="button" class="menu-hp-item" data-jump="6"><span>07</span> Kontak</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Indikator Perjalanan Sisi Kanan -->
+  <nav class="titik" id="journeyDots" aria-label="Bagian perjalanan">
+    <button type="button" class="titik-btn aktif" data-jump="0"><span class="titik-label">Awal</span><span class="titik-garis"></span></button>
+    <button type="button" class="titik-btn" data-jump="1"><span class="titik-label">BRI Jelambar</span><span class="titik-garis"></span></button>
+    <button type="button" class="titik-btn" data-jump="2"><span class="titik-label">Tools Internal</span><span class="titik-garis"></span></button>
+    <button type="button" class="titik-btn" data-jump="3"><span class="titik-label">Keahlian</span><span class="titik-garis"></span></button>
+    <button type="button" class="titik-btn" data-jump="4"><span class="titik-label">Tentang</span><span class="titik-garis"></span></button>
+    <button type="button" class="titik-btn" data-jump="5"><span class="titik-label">Perjalanan</span><span class="titik-garis"></span></button>
+    <button type="button" class="titik-btn" data-jump="6"><span class="titik-label">Kontak</span><span class="titik-garis"></span></button>
+  </nav>
+
+  <!-- Tombol Lewati Perjalanan -->
+  <button type="button" class="lewati" id="btnSkipJourney">Lewati perjalanan</button>
+
+  <!-- Konten Terkoreografi di Atas Canvas 3D -->
+  <main id="isi" class="lapis-konten">
+    <!-- 0. HERO -->
+    <section class="panel di-kiri aktif" data-panel="hero" id="sec-hero">
+      <p class="sapa">Halo, saya</p>
+      <h1 class="raksasa tirai"><span>ANDI HANDIKA<i class="noktah">.</i></span></h1>
+      <p class="peran-utama">Petugas Laporan, Arsip, dan IT &mdash; BRI KC Jakarta Jelambar</p>
+      <p class="sub-mono">IT SUPPORT PERBANKAN &middot; JARINGAN LAN &middot; VUE.JS &middot; PHP &middot; MYSQL</p>
+      <p class="deskripsi">
+        Profesional IT Perbankan lulusan S1 Teknik Informatika yang menjaga stabilitas jaringan core banking, perangkat operasional cabang, hingga merancang aplikasi web internal secara mandiri.
+      </p>
+      <div class="aksi-baris">
+        <button type="button" class="btn-primer" data-jump="1">Lihat proyek &amp; karya</button>
+        <button type="button" class="btn-sekunder" data-jump="6">Hubungi saya</button>
+      </div>
+      <div class="isyarat-gulir" aria-hidden="true">
+        <span class="garis-gulir"></span>
+        <span>Gulir untuk masuk</span>
+      </div>
+    </section>
+
+    <!-- 1A. PROYEK 1 — GEDUNG BRI (5 LAYER ARSITEKTUR) -->
+    <section class="panel di-kiri" data-panel="bri0" id="sec-bri">
+      <p class="eyebrow">Proyek 1 dari 2 &middot; BRI KC Jakarta Jelambar</p>
+      <h2 class="judul-bagian tirai"><span>MONITORING LAN &amp; IP MANAGEMENT</span></h2>
+      <p class="sub-judul">Aplikasi web internal deteksi network looping &amp; pemetaan IP cabang</p>
+      <p class="meta-baris">Agustus 2024 &ndash; Sekarang &middot; PT Bank Rakyat Indonesia (Persero) Tbk</p>
+      <div class="lapisan-box">
+        <div class="lapisan-head">
+          <span class="mono-kecil" id="briLayerNum">LAPISAN 1 / 5</span>
+          <span class="lapisan-nama" id="briLayerName">Fast-Response Troubleshooting</span>
+        </div>
+        <div class="lapisan-track">
+          <div class="lapisan-fill" id="briLayerFill"></div>
+        </div>
+        <p class="lapisan-desc" id="briLayerDesc">Penanganan cepat kendala PC, printer validasi/passbook, scanner, dan perangkat operasional pekerja cabang.</p>
+      </div>
+    </section>
+
+    <!-- 1B. PROYEK 1 — TANTANGAN & PENDEKATAN -->
+    <section class="panel di-kiri" data-panel="bri1">
+      <p class="eyebrow">Monitoring LAN &amp; IP &middot; Masalah &amp; Solusi</p>
+      <h2 class="judul-sedang">Mencegah gangguan transaksi kasir sebelum terjadi.</h2>
+      <div class="blok-cerita">
+        <h3>Masalah</h3>
+        <p>Potensi <em>network looping</em> dan alokasi alamat IP yang tidak terpetakan rapi dapat mengganggu stabilitas jaringan LAN, core banking, hingga transaksi kasir di lingkungan kantor cabang.</p>
+      </div>
+      <div class="blok-cerita">
+        <h3>Solusi</h3>
+        <p>Merancang dan membangun aplikasi web internal cabang untuk mendeteksi potensi <em>network looping</em> secara <em>real-time</em> sekaligus menata pemetaan alokasi IP seluruh perangkat kerja, EDC, dan e-channel.</p>
+      </div>
+    </section>
+
+    <!-- 1C. PROYEK 1 — DAMPAK & LINGKUP -->
+    <section class="panel di-kiri" data-panel="bri2">
+      <p class="eyebrow">BRI KC Jakarta Jelambar &middot; Dampak</p>
+      <h2 class="judul-sedang">Stabilitas harian dari ruang server hingga layanan nasabah.</h2>
+      <div class="blok-cerita">
+        <h3>Hasil &amp; Operasional Cabang</h3>
+        <p>Gangguan jaringan terdeteksi lebih dini, pemetaan IP perangkat tertib, serta operasional harian cabang — mulai dari konfigurasi EDC, backup CCTV sesuai standar audit, hingga opname kas ATM/CRM (dual control) — berjalan lancar.</p>
+      </div>
+      <div class="chip-grid" aria-label="Lingkup teknis BRI">
+        <span class="chip">LAN / WLAN</span>
+        <span class="chip">IP Management</span>
+        <span class="chip">Core Banking</span>
+        <span class="chip">Konfigurasi EDC</span>
+        <span class="chip">Opname ATM / CRM</span>
+        <span class="chip">Backup CCTV</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">PHP &amp; MySQL</span>
+      </div>
+      <div class="status-baris">
+        <span class="dot-aktif"></span>
+        <span>Aktif digunakan &middot; BRI KC Jakarta Jelambar</span>
+      </div>
+    </section>
+
+    <!-- 2A. PROYEK 2 — PORTAL INTERNAL & GAMIFICATION TOOLS (5 LAYER) -->
+    <section class="panel di-kiri" data-panel="tools0" id="sec-tools">
+      <p class="eyebrow">Proyek 2 dari 2 &middot; Aplikasi Web Internal</p>
+      <h2 class="judul-bagian tirai"><span>PORTAL CABANG &amp; EVENT TOOLS</span></h2>
+      <p class="sub-judul">Portal SOP &amp; direktori internal, Spin Wheel BCF, dan Web Duck Race</p>
+      <p class="meta-baris">2024 &ndash; Sekarang &middot; Pengembangan Web Internal &amp; Mandiri</p>
+      <div class="lapisan-box">
+        <div class="lapisan-head">
+          <span class="mono-kecil" id="toolsLayerNum">LAPISAN 1 / 5</span>
+          <span class="lapisan-nama" id="toolsLayerName">Portal SOP &amp; Direktori Cabang</span>
+        </div>
+        <div class="lapisan-track">
+          <div class="lapisan-fill" id="toolsLayerFill"></div>
+        </div>
+        <p class="lapisan-desc" id="toolsLayerDesc">Pusat rujukan SOP teknis harian, direktori kontak internal, dan sentralisasi informasi operasional antarpekerja.</p>
+      </div>
+    </section>
+
+    <!-- 2B. PROYEK 2 — MASALAH & SOLUSI -->
+    <section class="panel di-kiri" data-panel="tools1">
+      <p class="eyebrow">Portal &amp; Event Tools &middot; Masalah &amp; Solusi</p>
+      <h2 class="judul-sedang">Menyatukan informasi operasional dan menghidupkan acara cabang.</h2>
+      <div class="blok-cerita">
+        <h3>Masalah</h3>
+        <p>Rujukan SOP teknis dan kontak internal tersebar di berbagai file, sementara kegiatan cabang seperti program BCF dan <em>sharing session</em> membutuhkan media undian/pengacak yang transparan dan interaktif.</p>
+      </div>
+      <div class="blok-cerita">
+        <h3>Solusi</h3>
+        <p>Membangun <strong>Portal Informasi Internal Cabang</strong> serta aplikasi web gamification: <strong>Spin Wheel Grand Prize</strong> untuk program BCF dan <strong>Web Duck Race</strong> interaktif pengacak giliran <em>sharing session</em>.</p>
+      </div>
+    </section>
+
+    <!-- 2C. PROYEK 2 — HASIL & STACK -->
+    <section class="panel di-kiri" data-panel="tools2">
+      <p class="eyebrow">Portal &amp; Karya Web Lainnya &middot; Hasil</p>
+      <h2 class="judul-sedang">Cepat diakses tim, interaktif saat acara, rapi di belakang layar.</h2>
+      <div class="blok-cerita">
+        <h3>Hasil &amp; Karya Terkait</h3>
+        <p>Informasi operasional terpusat dalam satu portal cabang dan acara internal berjalan lebih menarik. Selain itu juga mengembangkan <strong>Sistem Informasi Perpustakaan (SMAN 6 Kota Serang)</strong> dan <strong>Web E-Commerce Suku Cadang Komputer</strong>.</p>
+      </div>
+      <div class="chip-grid" aria-label="Teknologi aplikasi web">
+        <span class="chip">Vue.js</span>
+        <span class="chip">Tailwind CSS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">PHP</span>
+        <span class="chip">MySQL</span>
+        <span class="chip">RESTful API</span>
+        <span class="chip">Microsoft Excel</span>
+      </div>
+    </section>
+
+    <!-- 3. KEAHLIAN — TEROWONGAN 3D -->
+    <section class="panel di-kiri" data-panel="skill" id="sec-skill">
+      <p class="eyebrow">Keahlian &amp; Kompetensi IT</p>
+      <h2 class="judul-bagian tirai"><span>SKILL &amp; TECH STACK</span></h2>
+      <p class="deskripsi">
+        Fokus utama: <strong>Infrastruktur &amp; Jaringan</strong>, <strong>Operasional Perbankan</strong>, <strong>Web Development &amp; Basis Data</strong>, serta <strong>Administrasi &amp; Tools</strong>.
+      </p>
+      <div class="papan-aktif" id="skillHudCard">
+        <div class="mono-kecil" id="skillHudIdx">01 / 05</div>
+        <h3 id="skillHudTitle">Infrastruktur &amp; Jaringan</h3>
+        <p id="skillHudItems">Troubleshooting Hardware/Software &middot; Jaringan LAN/WLAN &middot; E-Channel &amp; Mesin EDC &middot; Monitoring Telekomunikasi</p>
+      </div>
+    </section>
+
+    <!-- 4. TENTANG SAYA — BINGKAI FOTO 3D -->
+    <section class="panel di-kanan" data-panel="about" id="sec-about">
+      <p class="eyebrow">Tentang Saya</p>
+      <h2 class="judul-bagian tirai"><span>ANDI HANDIKA</span></h2>
+      <p class="deskripsi">
+        Profesional IT Perbankan lulusan S1 Teknik Informatika Universitas Serang Raya yang aktif bertugas di <strong>PT Bank Rakyat Indonesia (Persero) Tbk &mdash; KC Jakarta Jelambar</strong>, dengan perpaduan keahlian infrastruktur jaringan, operasional cabang, dan pengembangan web internal.
+      </p>
+
+      <div class="grup-info">
+        <h3 class="judul-grup">Pengalaman</h3>
+        <div class="kartu-info">
+          <div class="kartu-atas">
+            <strong>Petugas Laporan, Arsip, dan IT</strong>
+            <span class="mono-kecil">Agu 2024 &ndash; Sekarang</span>
+          </div>
+          <p class="kartu-sub">PT Bank Rakyat Indonesia (Persero) Tbk &mdash; KC Jakarta Jelambar</p>
+          <ul class="daftar-poin">
+            <li>Menjaga stabilitas jaringan LAN, sistem aplikasi perbankan, serta fast-response troubleshooting perangkat operasional (PC, printer validasi/passbook, scanner).</li>
+            <li>Konfigurasi IP &amp; pemeliharaan mesin EDC, backup berkala rekaman CCTV sesuai standar audit, serta pendampingan opname fisik kas ATM/CRM bersama tim CRO (dual control).</li>
+            <li>Mengelola arsip &amp; pelaporan operasional IT serta membangun aplikasi web internal (Monitoring LAN/IP, Portal SOP, &amp; Event Tools).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grup-info">
+        <h3 class="judul-grup">Pendidikan</h3>
+        <div class="kartu-info">
+          <div class="kartu-atas">
+            <strong>S1 Teknik Informatika (S.Kom)</strong>
+            <span class="mono-kecil">Okt 2018 &ndash; Okt 2022 &middot; IPK 3.21</span>
+          </div>
+          <p class="kartu-sub">Universitas Serang Raya</p>
+        </div>
+        <div class="kartu-info">
+          <div class="kartu-atas">
+            <strong>SMA Negeri 2 Kota Serang (IPS)</strong>
+            <span class="mono-kecil">Lulus 2018</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERJALANAN — DINDING POLAROID 3D -->
+    <section class="panel di-kiri" data-panel="origin" id="sec-origin">
+      <p class="eyebrow">Perjalanan</p>
+      <h2 class="judul-bagian tirai"><span>DARI SERANG KE JAKARTA</span></h2>
+      <p class="deskripsi">
+        Berangkat dari Kota Serang, Banten, menempuh pendidikan Sarjana Teknik Informatika hingga kini mendukung keandalan teknologi informasi di lingkungan BRI KC Jakarta Jelambar.
+      </p>
+      <ol class="jalur">
+        <li>
+          <span class="jalur-tahun">Lulus 2018</span>
+          <div>
+            <strong>SMA Negeri 2 Kota Serang</strong>
+            <p>Menyelesaikan pendidikan menengah atas jurusan IPS di Kota Serang.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jalur-tahun">Okt 2018 &ndash; Okt 2022</span>
+          <div>
+            <strong>Universitas Serang Raya</strong>
+            <p>Sarjana Komputer (S1) Teknik Informatika (IPK 3.21/4.00) &mdash; fondasi jaringan, basis data, dan pengembangan web.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jalur-tahun">Agu 2024 &ndash; Kini</span>
+          <div>
+            <strong>BRI KC Jakarta Jelambar</strong>
+            <p>Petugas Laporan, Arsip, dan IT &mdash; dukungan core banking, jaringan LAN/EDC/ATM, arsip, serta aplikasi web internal cabang.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. KONTAK — KAMAR PAGI 3D -->
+    <section class="panel di-kiri" data-panel="contact" id="sec-contact">
+      <p class="eyebrow">Kontak</p>
+      <h2 class="judul-bagian tirai"><span>MARI TERHUBUNG<i class="noktah">.</i></span></h2>
+      <p class="deskripsi">
+        Terbuka untuk diskusi seputar IT support perbankan, infrastruktur jaringan, pengembangan aplikasi internal cabang, maupun kolaborasi web.
+      </p>
+      <div class="kontak-daftar">
+        <a class="kontak-baris" href="mailto:andihandika1929@gmail.com">
+          <span class="kontak-label">Email</span>
+          <span class="kontak-nilai">andihandika1929@gmail.com</span>
+          <svg class="panah" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="kontak-baris" href="https://wa.me/6281218520873" target="_blank" rel="noopener noreferrer">
+          <span class="kontak-label">WhatsApp</span>
+          <span class="kontak-nilai">+62 812-1852-0873</span>
+          <svg class="panah" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="kontak-baris" href="https://linkedin.com/in/andihandika" target="_blank" rel="noopener noreferrer">
+          <span class="kontak-label">LinkedIn</span>
+          <span class="kontak-nilai">linkedin.com/in/andihandika</span>
+          <svg class="panah" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="kontak-baris" href="https://github.com/andihandika1929-ctrl" target="_blank" rel="noopener noreferrer">
+          <span class="kontak-label">GitHub</span>
+          <span class="kontak-nilai">github.com/andihandika1929-ctrl</span>
+          <svg class="panah" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <footer class="kaki">
+        <span>BRI KC Jakarta Jelambar &middot; Regional Office 8 / Jakarta 3</span>
+        <button type="button" class="link-halus" id="btnOpenCredits">Info adegan 3D</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Dialog Info Adegan 3D -->
+  <dialog class="jendela" id="creditsDialog">
+    <div class="jendela-dalam">
+      <div class="jendela-atas">
+        <h3>Kredit Foto &amp; Teknis 3D</h3>
+        <button type="button" class="btn-tutup" id="btnCloseCredits">Tutup</button>
+      </div>
+      <p>Seluruh adegan 3D dibangun menggunakan <strong>Three.js</strong> dengan pencahayaan dinamis, orbit interaktif (geser untuk memutar objek 3D), serta foto asli berlisensi terbuka:</p>
+      <ul class="daftar-poin">
+        <li><strong>Foto Polaroid Asli:</strong> Masjid Agung Banten, Keraton Kaibon, Kota Serang, &amp; Monumen Nasional (Wikimedia Commons, CC BY / Public Domain), serta foto asli BRI KC Jakarta Jelambar.</li>
+        <li><strong>Gedung BRI 3D:</strong> Dimodelkan berdasarkan fasad asli BRI KC Jakarta Jelambar (Jl. Makaliwe Raya) dengan 5 lapisan interaktif.</li>
+        <li><strong>Menara Portal &amp; Terowongan 3D:</strong> Menara digital interaktif (Spin Wheel &amp; Duck Race) serta terowongan batu berlampu LED &amp; string bulb.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="hint-3d" id="hint3d" aria-hidden="true">Geser layar untuk putar 3D &middot; Klik pin lapisan</div>
+
+  <!-- Scroll Spacer -->
+  <div class="penyangga" id="scrollSpacer" aria-hidden="true"></div>
+
+  <!-- Three.js + Addons (GLTFLoader, RGBELoader) via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./app.js?v=11"></script>
+</body>
+</html>

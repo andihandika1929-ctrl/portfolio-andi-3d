@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-andi-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portofolio 3D Andi Handika — IT Support Perbankan & Frontend Web",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
