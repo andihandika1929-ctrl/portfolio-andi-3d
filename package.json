@@ -1,8 +1,8 @@
 {
   "name": "portfolio-andi-3d",
-  "version": "1.0.0",
+  "version": "2.0.0-rombak",
   "private": true,
-  "description": "Portofolio 3D Andi Handika — IT Support Perbankan & Frontend Web",
+  "description": "Portofolio 3D Andi Handika \u2014 BRI KC Jakarta Jelambar, Jalan Makaliwe Raya",
   "scripts": {
     "start": "node server.js"
   },

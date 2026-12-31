@@ -1,51 +1,17 @@
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-
-const PORT = Number(process.env.PORT) || 8080;
-const ROOT = __dirname;
-
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon',
-  '.glb': 'model/gltf-binary',
-  '.hdr': 'application/octet-stream'
-};
-
-const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
-  const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(ROOT, safePath === '/' ? 'index.html' : safePath);
-
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-
-  fs.stat(filePath, (err, stat) => {
-    if (err || !stat.isFile()) {
-      filePath = path.join(ROOT, 'index.html');
-    }
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME[ext] || 'application/octet-stream';
-    const isDynamic = ext === '.html' || ext === '.js' || ext === '.css' || ext === '.glb';
-    res.writeHead(200, {
-      'Content-Type': contentType,
-      'Cache-Control': isDynamic ? 'no-cache, no-store, must-revalidate' : 'public, max-age=86400'
-    });
-    fs.createReadStream(filePath).pipe(res);
+const http=require('http'),fs=require('fs'),path=require('path');
+const ROOT=__dirname,PORT=process.env.PORT||8080;
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.glb':'model/gltf-binary','.svg':'image/svg+xml'};
+http.createServer((req,res)=>{
+  let urlPath=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  if(urlPath==='/')urlPath='/index.html';
+  const file=path.resolve(ROOT,'.'+urlPath);
+  if(!file.startsWith(ROOT+path.sep)){res.writeHead(403);return res.end('Forbidden')}
+  fs.stat(file,(err,st)=>{
+    if(err||!st.isFile()){res.writeHead(404,{'Content-Type':'text/plain'});return res.end('Not found')}
+    const ext=path.extname(file).toLowerCase();
+    res.writeHead(200,{'Content-Type':types[ext]||'application/octet-stream','Content-Length':st.size,
+      'Cache-Control':ext==='.html'?'no-cache':'public, max-age=86400',
+      'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});
+    fs.createReadStream(file).pipe(res);
   });
-});
-
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Portfolio 3D server listening on port ${PORT}`);
-});
+}).listen(PORT,()=>console.log(`Portfolio 3D: http://localhost:${PORT}`));
